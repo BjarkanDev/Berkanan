@@ -143,55 +143,12 @@
         return b;
     }
 
-    document.querySelectorAll("[data-gallery]").forEach(function (gallery) {
-        var track = gallery.querySelector("[data-gallery-track]");
-        var controls = gallery.querySelector("[data-gallery-controls]");
-        var prev = gallery.querySelector("[data-gallery-prev]");
-        var next = gallery.querySelector("[data-gallery-next]");
-        var count = gallery.querySelector("[data-gallery-count]");
-        var currentCaption = gallery.querySelector("[data-gallery-caption]");
-        if (!track) return;
-        var items = Array.prototype.slice.call(track.children);
-        if (!items.length) return;
+    function pad(n) { return n < 10 ? "0" + n : String(n); }
 
-        function pad(n) { return n < 10 ? "0" + n : String(n); }
-
-        function step() { return track.clientWidth || 1; }
-
-        function currentIndex() {
-            return Math.max(0, Math.min(items.length - 1, Math.round(track.scrollLeft / step())));
-        }
-
-        function goTo(i) {
-            var target = (i + items.length) % items.length;
-            track.scrollTo({ left: target * step(), behavior: reduceMotion ? "auto" : "smooth" });
-        }
-
-        function update() {
-            if (controls) controls.hidden = items.length < 2;
-            var index = currentIndex();
-            if (count) count.textContent = pad(index + 1) + " / " + pad(items.length);
-            if (currentCaption) {
-                var c = items[index].querySelector(".gallery__caption");
-                currentCaption.textContent = c ? c.textContent.trim() : "";
-            }
-        }
-
-        var ticking = false;
-        track.addEventListener("scroll", function () {
-            if (ticking) return;
-            ticking = true;
-            window.requestAnimationFrame(function () { ticking = false; update(); });
-        }, { passive: true });
-        window.addEventListener("resize", update);
-        if (prev) prev.addEventListener("click", function () { goTo(currentIndex() - 1); });
-        if (next) next.addEventListener("click", function () { goTo(currentIndex() + 1); });
-        update();
-
-        var links = Array.prototype.slice.call(track.querySelectorAll("a[data-gallery-item]"));
+    function buildLightbox(links, itemSelector, captionSelector, label, onClose) {
         var entries = links.map(function (a) {
-            var item = a.closest(".gallery__item");
-            var caption = item ? item.querySelector(".gallery__caption") : null;
+            var item = a.closest(itemSelector);
+            var caption = item ? item.querySelector(captionSelector) : null;
             var thumb = a.querySelector("img");
             return {
                 type: a.getAttribute("data-type") === "video" ? "video" : "image",
@@ -205,7 +162,7 @@
 
         var dialog = document.createElement("dialog");
         dialog.className = "lightbox";
-        dialog.setAttribute("aria-label", "Gallery");
+        dialog.setAttribute("aria-label", label);
 
         var bar = document.createElement("div");
         bar.className = "lightbox__bar";
@@ -292,8 +249,7 @@
             body.classList.remove("lightbox-open");
             var target = links[current];
             if (target) {
-                var li = target.closest(".gallery__item");
-                goTo(items.indexOf(li));
+                if (onClose) onClose(target);
                 target.focus({ preventScroll: true });
             }
         });
@@ -318,7 +274,60 @@
                 show(current + (dx < 0 ? 1 : -1));
             }
         });
+    }
+
+    document.querySelectorAll("[data-gallery]").forEach(function (gallery) {
+        var track = gallery.querySelector("[data-gallery-track]");
+        var controls = gallery.querySelector("[data-gallery-controls]");
+        var prev = gallery.querySelector("[data-gallery-prev]");
+        var next = gallery.querySelector("[data-gallery-next]");
+        var count = gallery.querySelector("[data-gallery-count]");
+        var currentCaption = gallery.querySelector("[data-gallery-caption]");
+        if (!track) return;
+        var items = Array.prototype.slice.call(track.children);
+        if (!items.length) return;
+
+        function step() { return track.clientWidth || 1; }
+
+        function currentIndex() {
+            return Math.max(0, Math.min(items.length - 1, Math.round(track.scrollLeft / step())));
+        }
+
+        function goTo(i) {
+            var target = (i + items.length) % items.length;
+            track.scrollTo({ left: target * step(), behavior: reduceMotion ? "auto" : "smooth" });
+        }
+
+        function update() {
+            if (controls) controls.hidden = items.length < 2;
+            var index = currentIndex();
+            if (count) count.textContent = pad(index + 1) + " / " + pad(items.length);
+            if (currentCaption) {
+                var c = items[index].querySelector(".gallery__caption");
+                currentCaption.textContent = c ? c.textContent.trim() : "";
+            }
+        }
+
+        var ticking = false;
+        track.addEventListener("scroll", function () {
+            if (ticking) return;
+            ticking = true;
+            window.requestAnimationFrame(function () { ticking = false; update(); });
+        }, { passive: true });
+        window.addEventListener("resize", update);
+        if (prev) prev.addEventListener("click", function () { goTo(currentIndex() - 1); });
+        if (next) next.addEventListener("click", function () { goTo(currentIndex() + 1); });
+        update();
+
+        var links = Array.prototype.slice.call(track.querySelectorAll("a[data-gallery-item]"));
+        buildLightbox(links, ".gallery__item", ".gallery__caption", "Gallery", function (target) {
+            var li = target.closest(".gallery__item");
+            goTo(items.indexOf(li));
+        });
     });
+
+    var zoomLinks = Array.prototype.slice.call(document.querySelectorAll("a[data-zoom]"));
+    if (zoomLinks.length) buildLightbox(zoomLinks, "figure", "figcaption", "Diagrams", null);
 
     var year = document.querySelector("[data-year]");
     if (year) year.textContent = String(new Date().getFullYear());

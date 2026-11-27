@@ -32,7 +32,9 @@
 <p class="reveal">A final scene shows a score based on how correctly the work was done.</p>
 
 <figure class="story__figure story__figure--diagram reveal">
-    <img src="/img/projects/traftec-vr/scene-flow.png" alt="State machine: from the main menu or tutorial through scene 1, 2, 3 and 3-1 to the final scene and back" width="941" height="418" loading="lazy" />
+    <a class="story__zoom" href="/img/projects/traftec-vr/scene-flow.png" data-zoom>
+        <img src="/img/projects/traftec-vr/scene-flow.png" alt="State machine: from the main menu or tutorial through scene 1, 2, 3 and 3-1 to the final scene and back" width="941" height="418" loading="lazy" />
+    </a>
     <figcaption>A state machine carries each session from the main menu through the scenes to the final score.</figcaption>
 </figure>
 
@@ -46,9 +48,27 @@
 <p class="reveal">The simulator is event-driven. Every action in the headset is published as an MQTT event with a header, a payload and telemetry, through a Mosquitto broker on a server. A small Python service stores sessions and events in PostgreSQL and keeps a running score, which the headset asks for when the session ends. The results can be exported to CSV, so Traftec can measure learning outcomes and decide whether the concept is worth taking further.</p>
 
 <figure class="story__figure story__figure--diagram reveal">
-    <img src="/img/projects/traftec-vr/data-model.png" alt="Data model: a Sessions table with one-to-many Events" width="839" height="390" loading="lazy" />
+    <a class="story__zoom" href="/img/projects/traftec-vr/data-model.png" data-zoom>
+        <img src="/img/projects/traftec-vr/data-model.png" alt="Data model: a Sessions table with one-to-many Events" width="839" height="390" loading="lazy" />
+    </a>
     <figcaption>One row per session, one per event.</figcaption>
 </figure>
+
+<div class="story__pair reveal">
+    <figure class="story__figure story__figure--diagram">
+        <a class="story__zoom" href="/img/projects/traftec-vr/class-diagram.png" data-zoom>
+            <img src="/img/projects/traftec-vr/class-diagram.png" alt="UML class diagram of the event system: EventService, EventBuilder, SessionManager, MqttEventPublisher, MqttApplicationManager and the serialisable event types" width="1983" height="1343" loading="lazy" />
+        </a>
+        <figcaption>Class diagram: events are built, serialised and published over MQTT.</figcaption>
+    </figure>
+    <figure class="story__figure story__figure--diagram">
+        <a class="story__zoom" href="/img/projects/traftec-vr/sequence-diagram.png" data-zoom>
+            <img src="/img/projects/traftec-vr/sequence-diagram.png" alt="UML sequence diagram: publishing a session start event from EventService through EventBuilder and SessionManager to the MQTT publisher" width="1312" height="1182" loading="lazy" />
+        </a>
+        <figcaption>Sequence diagram: publishing a session start event.</figcaption>
+    </figure>
+</div>
+<p class="story__hint reveal">Click any diagram to open it at full size.</p>
 
 <h3 class="reveal">Testing with apprentices</h3>
 
