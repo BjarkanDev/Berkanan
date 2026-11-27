@@ -5,6 +5,8 @@
     var pageTitle = string.IsNullOrEmpty(title) || title == "Home" ? "Berkanan — Bjørn Sødal" : $"{title} — Berkanan";
     var path = Context.Request.Path.Value ?? "/";
     var canonical = "https://berkanan.no" + (path == "/" ? "/" : path.TrimEnd('/'));
+    var ogImage = ViewData["OgImage"] as string;
+    var ogImageUrl = "https://berkanan.no" + (string.IsNullOrEmpty(ogImage) ? "/img/og-image.png" : ogImage);
     string Active(string p) => (p == "/" ? path == "/" : path.StartsWith(p, StringComparison.OrdinalIgnoreCase)) ? "is-active" : "";
 }
 <!DOCTYPE html>
@@ -16,22 +18,17 @@
     <meta name="description" content="@description" />
     <link rel="canonical" href="@canonical" />
 
-    <script>
-        (function () {
-            var t = null;
-            try { t = localStorage.getItem("theme"); } catch (e) { }
-            if (t !== "light" && t !== "dark") {
-                t = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
-            }
-            document.documentElement.setAttribute("data-theme", t);
-            document.documentElement.classList.add("js");
-        })();
-    </script>
+    <script src="~/js/theme.js" asp-append-version="true"></script>
     <meta name="color-scheme" content="light dark" />
     <meta name="theme-color" content="#F7F3EC" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#141B2D" media="(prefers-color-scheme: dark)" />
 
     <link rel="icon" href="~/favicon.svg" type="image/svg+xml" />
+    @*
+        MANGLER: ny favicon.ico. Dagens fil er standardikonet fra .NET-malen.
+        Lag en .ico fra wwwroot/favicon.svg (f.eks. realfavicongenerator.net) og erstatt wwwroot/favicon.ico.
+        Samme filnavn, ingen kodeendring.
+    *@
     <link rel="icon" href="~/favicon.ico" sizes="any" />
     <link rel="apple-touch-icon" href="~/apple-touch-icon.png" />
 
@@ -40,7 +37,7 @@
     <meta property="og:title" content="@pageTitle" />
     <meta property="og:description" content="@description" />
     <meta property="og:url" content="@canonical" />
-    <meta property="og:image" content="https://berkanan.no/img/og-image.png" />
+    <meta property="og:image" content="@ogImageUrl" />
     <meta name="twitter:card" content="summary_large_image" />
 
     <link rel="preload" href="~/fonts/cardo-regular.woff" as="font" type="font/woff" crossorigin />

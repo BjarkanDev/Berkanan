@@ -1,0 +1,122 @@
+@page "/portfolio/hugr-optimus"
+@{
+    Layout = "_ProjectLayout";
+    ViewData["Slug"] = "hugr-optimus";
+    ViewData["Title"] = "Hugr Optimus";
+    ViewData["Description"] = "Hugr Optimus — SeaBotics' fully autonomous surface vessel at the University of Agder. Bjørn Sødal works on machine vision and system health.";
+    ViewData["Eyebrow"] = "SeaBotics · University of Agder";
+    ViewData["Tagline"] = "A boat that has to see, decide and navigate on its own.";
+    ViewData["StoryTitle"] = "Autonomy on the water";
+    // MANGLER: heltebilde øverst på siden (og delingsbilde for LinkedIn).
+    // Fil: wwwroot/img/projects/hugr-optimus/cover.jpg, liggende, ca. 1920x1080, under 400 KB.
+    // Valgfritt: lydløs filmløkke i stedet, wwwroot/media/projects/hugr-optimus/cover.mp4 (cover.jpg blir plakatbilde).
+    // ViewData["Cover"] = "/img/projects/hugr-optimus/cover.jpg";
+    // ViewData["CoverVideo"] = "/media/projects/hugr-optimus/cover.mp4";
+    // ViewData["OgImage"] = "/img/projects/hugr-optimus/cover.jpg";
+    ViewData["Cover"] = "";
+    ViewData["CoverVideo"] = "";
+    ViewData["OgImage"] = "";
+}
+
+@section Glance {
+    <div class="glance__item reveal"><dt>Type</dt><dd>ASV</dd></div>
+    <div class="glance__item reveal"><dt>My role</dt><dd>Vision &amp; health</dd></div>
+    <div class="glance__item reveal"><dt>Platform</dt><dd>ROS 2 Jazzy</dd></div>
+    <div class="glance__item reveal"><dt>Since</dt><dd>2026</dd></div>
+}
+
+<p class="story__lead reveal">Hugr Optimus is SeaBotics&rsquo; fully autonomous surface vessel, built by students at the University of Agder to compete in national and international competitions.</p>
+
+<p class="reveal">It succeeds Hugr Primus with a fresh software stack: ROS&nbsp;2 Jazzy on Ubuntu 24.04, written in C/C++ and Python. Everyone develops in the same Docker container, and every pull request runs through continuous integration before it reaches the boat.</p>
+
+@*
+    MANGLER: film fra en testkjøring, 20-40 s, H.264 .mp4 under 15 MB, med plakatbilde.
+    Filer: wwwroot/media/projects/hugr-optimus/test-run.mp4
+           wwwroot/img/projects/hugr-optimus/test-run-poster.jpg
+    Bytt <div class="media-placeholder ..."> under med:
+    <video controls playsinline preload="none" poster="/img/projects/hugr-optimus/test-run-poster.jpg">
+        <source src="/media/projects/hugr-optimus/test-run.mp4" type="video/mp4" />
+    </video>
+*@
+<figure class="story__figure reveal">
+    <div class="media-placeholder media-placeholder--wide" data-label="Film from a test run"></div>
+    <figcaption>Hugr Optimus on a test run.</figcaption>
+</figure>
+
+<h3 class="reveal">My part</h3>
+
+<p class="reveal">I joined as a software developer in August 2026. I&rsquo;m responsible for machine vision &mdash; how the vessel perceives the world around it &mdash; and for system health, keeping track of every node and sensor while the boat is out on the water.</p>
+
+<p class="reveal">Beyond that I pick up whatever the boat needs: teleoperation, embedded programming, edge AI, telemetry, 5G connectivity, CI/CD and systems engineering.</p>
+
+@*
+    MANGLER: bilde av hva båten ser, f.eks. skjermbilde fra maskinsyn med deteksjonsbokser.
+    Fil: wwwroot/img/projects/hugr-optimus/vision.jpg, ca. 1600 px bredt, under 300 KB.
+    Bytt <div class="media-placeholder ..."> under med:
+    <img src="/img/projects/hugr-optimus/vision.jpg" alt="Machine vision detections from Hugr Optimus" loading="lazy" />
+*@
+<figure class="story__figure reveal">
+    <div class="media-placeholder media-placeholder--wide" data-label="Machine vision"></div>
+    <figcaption>What the vessel sees.</figcaption>
+</figure>
+
+@section Gallery {
+    @*
+        MANGLER: fem bilder til galleriet, ca. 1600 px brede, under 300 KB, i wwwroot/img/projects/hugr-optimus/:
+          water.jpg        On the water
+          sensors.jpg      Sensors and electronics
+          detections.jpg   Machine vision output
+          workshop.jpg     In the workshop
+          competition.jpg  Competition
+        Bytt hver plassholder-<li> under med:
+        <li class="gallery__item">
+            <a class="gallery__link" href="/img/projects/hugr-optimus/water.jpg" data-gallery-item>
+                <img src="/img/projects/hugr-optimus/water.jpg" alt="Hugr Optimus on the water" loading="lazy" />
+            </a>
+            <p class="gallery__caption">On the water</p>
+        </li>
+        Film i galleriet (lenken peker på filmen, bildet er plakatbildet):
+        <li class="gallery__item">
+            <a class="gallery__link gallery__link--video" href="/media/projects/hugr-optimus/test-run.mp4" data-gallery-item data-type="video">
+                <img src="/img/projects/hugr-optimus/test-run-poster.jpg" alt="Test run" loading="lazy" />
+            </a>
+            <p class="gallery__caption">Test run</p>
+        </li>
+    *@
+    <li class="gallery__item">
+        <div class="gallery__link media-placeholder" data-label="On the water"></div>
+        <p class="gallery__caption">On the water</p>
+    </li>
+    <li class="gallery__item">
+        <div class="gallery__link media-placeholder" data-label="Sensors"></div>
+        <p class="gallery__caption">Sensors and electronics</p>
+    </li>
+    <li class="gallery__item">
+        <div class="gallery__link media-placeholder" data-label="Vision"></div>
+        <p class="gallery__caption">Machine vision output</p>
+    </li>
+    <li class="gallery__item">
+        <div class="gallery__link media-placeholder" data-label="Workshop"></div>
+        <p class="gallery__caption">In the workshop</p>
+    </li>
+    <li class="gallery__item">
+        <div class="gallery__link media-placeholder" data-label="Competition"></div>
+        <p class="gallery__caption">Competition</p>
+    </li>
+}
+
+@section Spec {
+    <div><dt>Organisation</dt><dd>SeaBotics, University of Agder</dd></div>
+    <div><dt>Type</dt><dd>Autonomous surface vessel (ASV)</dd></div>
+    <div><dt>My role</dt><dd>Machine vision and system health</dd></div>
+    <div><dt>Period</dt><dd>August 2026 &ndash; present</dd></div>
+    <div><dt>Software</dt><dd>ROS 2 Jazzy on Ubuntu 24.04</dd></div>
+    <div><dt>Languages</dt><dd>C, C++, Python</dd></div>
+    <div><dt>Tooling</dt><dd>Docker, CI on every pull request</dd></div>
+    <div><dt>Licence</dt><dd>Apache-2.0</dd></div>
+}
+
+@section Links {
+    <a class="link-arrow" href="https://github.com/SeaBotics/hugr_optimus" rel="noopener">Repository</a>
+    <a class="link-arrow" href="https://seaboticsuia.com/" rel="noopener">SeaBotics</a>
+}

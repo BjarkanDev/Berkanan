@@ -6,6 +6,14 @@
 }
 
 <section class="hero" data-hero>
+    @*
+        MANGLER: bakgrunnsfilm til forsiden. Uten filene vises pastellbakgrunnen.
+        Legg i wwwroot/media/:
+          hero.mp4         H.264, 1920x1080, 10-20 s, lydløs, sømløs løkke, under 5 MB (påkrevd)
+          hero.webm        VP9, samme klipp, mindre fil (valgfri)
+          hero-poster.jpg  første bilderute, vises mens filmen laster
+        Ingen kodeendring trengs. Velg rolige, mørke opptak, f.eks. Hugr Optimus fra drone.
+    *@
     <video class="hero__video" autoplay muted loop playsinline preload="metadata"
            poster="/media/hero-poster.jpg" aria-hidden="true" data-hero-video>
         <source src="/media/hero.webm" type="video/webm" />
@@ -82,27 +90,37 @@
         </header>
 
         <article class="feature reveal">
-            <div class="feature__media media-placeholder" data-label="Hugr Optimus">
-            </div>
+            <a class="feature__media media-placeholder" href="/portfolio/hugr-optimus" data-label="Hugr Optimus" tabindex="-1" aria-hidden="true">
+                @*
+                    MANGLER: bilde av Hugr Optimus. Bruk samme fil som heltebildet på prosjektsiden:
+                    wwwroot/img/projects/hugr-optimus/cover.jpg (vises beskåret til 4:3)
+                    <img src="/img/projects/hugr-optimus/cover.jpg" alt="" loading="lazy" />
+                *@
+            </a>
             <div class="feature__body">
                 <p class="eyebrow">SeaBotics &middot; University of Agder</p>
-                <h3>Hugr Optimus</h3>
+                <h3><a href="/portfolio/hugr-optimus">Hugr Optimus</a></h3>
                 <p>A fully autonomous surface vessel built by students at the University of Agder to compete in national and international competitions. Built on ROS&nbsp;2 Jazzy with C/C++ and Python, developed in a shared Docker environment with CI on every pull request.</p>
                 <p class="role"><strong>My role:</strong> machine vision and system health, plus teleoperation, embedded programming, edge AI, telemetry, 5G connectivity and CI/CD.</p>
                 <ul class="tags"><li>ROS 2</li><li>C/C++</li><li>Python</li><li>ASV</li></ul>
-                <a class="link-arrow" href="https://github.com/SeaBotics/hugr_optimus" rel="noopener">View repository</a>
+                <a class="link-arrow" href="/portfolio/hugr-optimus">View project</a>
             </div>
         </article>
 
         <article class="feature feature--flip reveal">
-            <div class="feature__media media-placeholder" data-label="Traftec VR">
-            </div>
+            <a class="feature__media media-placeholder" href="/portfolio/traftec-vr" data-label="Traftec VR" tabindex="-1" aria-hidden="true">
+                @*
+                    MANGLER: bilde fra Traftec VR. Bruk samme fil som heltebildet på prosjektsiden:
+                    wwwroot/img/projects/traftec-vr/cover.jpg (vises beskåret til 4:3)
+                    <img src="/img/projects/traftec-vr/cover.jpg" alt="" loading="lazy" />
+                *@
+            </a>
             <div class="feature__body">
                 <p class="eyebrow">Bachelor project</p>
-                <h3>Traftec VR Simulator</h3>
+                <h3><a href="/portfolio/traftec-vr">Traftec VR Simulator</a></h3>
                 <p>A prototype virtual-reality simulator developed as a bachelor project, together with a supporting database system written in Python.</p>
                 <ul class="tags"><li>VR</li><li>Simulation</li><li>Python</li></ul>
-                <a class="link-arrow" href="https://github.com/SolUrsi/Bachelor-Project" rel="noopener">View repository</a>
+                <a class="link-arrow" href="/portfolio/traftec-vr">View project</a>
             </div>
         </article>
 

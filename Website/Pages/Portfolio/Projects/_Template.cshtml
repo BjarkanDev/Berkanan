@@ -1,0 +1,78 @@
+@page "/portfolio/your-project"
+@{
+    Layout = "_ProjectLayout";
+    ViewData["Slug"] = "your-project";
+    ViewData["Title"] = "Project name";
+    ViewData["Description"] = "One sentence for search engines and link previews.";
+    ViewData["Eyebrow"] = "Organisation · Year";
+    ViewData["Tagline"] = "One short line that sums up the project.";
+    ViewData["StoryTitle"] = "Story heading";
+    ViewData["Cover"] = "/img/projects/your-project/cover.jpg";
+    ViewData["CoverVideo"] = "";
+    ViewData["OgImage"] = "/img/projects/your-project/cover.jpg";
+}
+
+@section Glance {
+    <div class="glance__item reveal"><dt>Label</dt><dd>Value</dd></div>
+    <div class="glance__item reveal"><dt>Label</dt><dd>Value</dd></div>
+    <div class="glance__item reveal"><dt>Label</dt><dd>Value</dd></div>
+    <div class="glance__item reveal"><dt>Label</dt><dd>Value</dd></div>
+}
+
+<p class="story__lead reveal">Opening paragraph: what the project is and why it exists.</p>
+
+<p class="reveal">A normal paragraph.</p>
+
+<figure class="story__figure reveal">
+    <img src="/img/projects/your-project/story-1.jpg" alt="Describe the picture" loading="lazy" />
+    <figcaption>Caption for the picture.</figcaption>
+</figure>
+
+<h3 class="reveal">Subheading</h3>
+
+<p class="reveal">Another paragraph.</p>
+
+<figure class="story__figure reveal">
+    <video controls playsinline preload="none" poster="/img/projects/your-project/film-poster.jpg">
+        <source src="/media/projects/your-project/film.mp4" type="video/mp4" />
+    </video>
+    <figcaption>Caption for the film.</figcaption>
+</figure>
+
+<blockquote class="story__quote reveal">
+    <p>An optional pull quote.</p>
+</blockquote>
+
+<figure class="story__figure reveal">
+    <div class="media-placeholder media-placeholder--wide" data-label="Coming soon"></div>
+    <figcaption>A placeholder until the picture or film is ready.</figcaption>
+</figure>
+
+@section Gallery {
+    <li class="gallery__item">
+        <a class="gallery__link" href="/img/projects/your-project/01.jpg" data-gallery-item>
+            <img src="/img/projects/your-project/01.jpg" alt="Describe the picture" loading="lazy" />
+        </a>
+        <p class="gallery__caption">Caption</p>
+    </li>
+    <li class="gallery__item">
+        <a class="gallery__link gallery__link--video" href="/media/projects/your-project/clip.mp4" data-gallery-item data-type="video">
+            <img src="/img/projects/your-project/clip-poster.jpg" alt="Describe the film" loading="lazy" />
+        </a>
+        <p class="gallery__caption">Caption for the film</p>
+    </li>
+    <li class="gallery__item">
+        <div class="gallery__link media-placeholder" data-label="Coming soon"></div>
+        <p class="gallery__caption">Caption</p>
+    </li>
+}
+
+@section Spec {
+    <div><dt>Label</dt><dd>Value</dd></div>
+    <div><dt>Label</dt><dd>Value</dd></div>
+    <div><dt>Label</dt><dd>Value</dd></div>
+}
+
+@section Links {
+    <a class="link-arrow" href="https://github.com/BjarkanDev" rel="noopener">Repository</a>
+}

@@ -1,0 +1,81 @@
+@page "/portfolio/berkanan"
+@{
+    Layout = "_ProjectLayout";
+    ViewData["Slug"] = "berkanan";
+    ViewData["Title"] = "berkanan.no";
+    ViewData["Description"] = "berkanan.no — Bjørn Sødal's portfolio: a classic, quiet design in pastel and gold, built with ASP.NET Core and deployed automatically.";
+    ViewData["Eyebrow"] = "Personal project · 2026";
+    ViewData["Tagline"] = "A portfolio that feels more like a yacht brochure than a developer homepage.";
+    ViewData["StoryTitle"] = "Classic, quiet, fast";
+    ViewData["Cover"] = "/img/projects/berkanan/cover.jpg";
+    ViewData["CoverVideo"] = "";
+    ViewData["OgImage"] = "/img/projects/berkanan/cover.jpg";
+}
+
+@section Glance {
+    <div class="glance__item reveal"><dt>Framework</dt><dd>.NET 9</dd></div>
+    <div class="glance__item reveal"><dt>Themes</dt><dd>Light &amp; dark</dd></div>
+    <div class="glance__item reveal"><dt>Third-party scripts</dt><dd>0</dd></div>
+    <div class="glance__item reveal"><dt>Launched</dt><dd>2026</dd></div>
+}
+
+<p class="story__lead reveal">berkanan.no is my portfolio, redesigned in 2026 with modern classic yacht design as the reference: ivory and pastel blue, navy and gold, generous space and serif headings.</p>
+
+<p class="reveal">The name comes from <em>Berkanan</em>, the old Germanic name for the B rune &#x16D2;, which also became the logo.</p>
+
+<figure class="story__figure reveal">
+    <img src="/img/projects/berkanan/home-light.jpg" alt="The home page of berkanan.no in the light theme" loading="lazy" />
+    <figcaption>The home page in the light theme, &laquo;Classic marine&raquo;.</figcaption>
+</figure>
+
+<h3 class="reveal">Under the hood</h3>
+
+<p class="reveal">The site is ASP.NET Core Razor Pages on .NET 9, packaged as a Docker image. GitHub Actions builds a new image on every push to main, and the server picks it up automatically behind an nginx reverse proxy with TLS.</p>
+
+<p class="reveal">Everything on the page is hand-written HTML, CSS and JavaScript with no frameworks. Fonts are self-hosted, there are no cookies, trackers or third-party scripts, and a strict Content Security Policy only lets the browser load files from the site itself.</p>
+
+@section Gallery {
+    <li class="gallery__item">
+        <a class="gallery__link" href="/img/projects/berkanan/home-light.jpg" data-gallery-item>
+            <img src="/img/projects/berkanan/home-light.jpg" alt="Home page, light theme" loading="lazy" />
+        </a>
+        <p class="gallery__caption">Home page, light theme</p>
+    </li>
+    <li class="gallery__item">
+        <a class="gallery__link" href="/img/projects/berkanan/home-dark.jpg" data-gallery-item>
+            <img src="/img/projects/berkanan/home-dark.jpg" alt="Home page, dark theme" loading="lazy" />
+        </a>
+        <p class="gallery__caption">Home page, dark theme</p>
+    </li>
+    <li class="gallery__item">
+        <a class="gallery__link" href="/img/projects/berkanan/disciplines.jpg" data-gallery-item>
+            <img src="/img/projects/berkanan/disciplines.jpg" alt="The disciplines section" loading="lazy" />
+        </a>
+        <p class="gallery__caption">Disciplines</p>
+    </li>
+    <li class="gallery__item">
+        <a class="gallery__link" href="/img/projects/berkanan/about.jpg" data-gallery-item>
+            <img src="/img/projects/berkanan/about.jpg" alt="The about page" loading="lazy" />
+        </a>
+        <p class="gallery__caption">About page</p>
+    </li>
+    <li class="gallery__item">
+        <a class="gallery__link" href="/img/projects/berkanan/mobile.jpg" data-gallery-item>
+            <img src="/img/projects/berkanan/mobile.jpg" alt="The site on a phone, dark theme" loading="lazy" />
+        </a>
+        <p class="gallery__caption">On a phone, dark theme</p>
+    </li>
+}
+
+@section Spec {
+    <div><dt>Framework</dt><dd>ASP.NET Core Razor Pages, .NET 9</dd></div>
+    <div><dt>Front end</dt><dd>Hand-written HTML, CSS and JavaScript</dd></div>
+    <div><dt>Typography</dt><dd>Cardo and Inter, self-hosted</dd></div>
+    <div><dt>Delivery</dt><dd>GitHub Actions &rarr; Docker Hub &rarr; automatic deploy</dd></div>
+    <div><dt>Hosting</dt><dd>Docker behind nginx, TLS from Let&rsquo;s Encrypt</dd></div>
+    <div><dt>Privacy</dt><dd>No cookies, trackers or third-party scripts</dd></div>
+}
+
+@section Links {
+    <a class="link-arrow" href="https://github.com/BjarkanDev/Berkanan" rel="noopener">Repository</a>
+}

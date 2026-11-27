@@ -1,0 +1,68 @@
+@{
+    var current = ViewData["Slug"] as string;
+
+    var projects = new[]
+    {
+        new
+        {
+            Slug = "hugr-optimus",
+            Title = "Hugr Optimus",
+            Meta = "SeaBotics · UiA · 2026–",
+            Summary = "A fully autonomous surface vessel built by UiA students for national and international competitions.",
+            Tags = new[] { "ROS 2 Jazzy", "Machine vision", "C/C++", "Python", "5G" },
+            Filters = "autonomy embedded vision",
+            // MANGLER: kortbilde. Bruk heltebildet når det finnes:
+            // Image = "/img/projects/hugr-optimus/cover.jpg"
+            Image = ""
+        },
+        new
+        {
+            Slug = "traftec-vr",
+            Title = "Traftec VR Simulator",
+            Meta = "Bachelor project",
+            Summary = "A prototype virtual-reality simulator developed as a bachelor project, backed by a companion database system.",
+            // MANGLER: motor/språk i emneknaggene, f.eks. new[] { "Unity", "C#", "VR", "Python" }
+            Tags = new[] { "VR", "Simulation", "Python" },
+            Filters = "vr",
+            // MANGLER: kortbilde. Bruk heltebildet når det finnes:
+            // Image = "/img/projects/traftec-vr/cover.jpg"
+            Image = ""
+        },
+        new
+        {
+            Slug = "berkanan",
+            Title = "berkanan.no",
+            Meta = "Personal · 2026",
+            Summary = "This site: a classic, quiet portfolio with light and dark themes, built and deployed automatically.",
+            Tags = new[] { ".NET", "Docker", "CI/CD" },
+            Filters = "web",
+            Image = "/img/projects/berkanan/cover.jpg"
+        },
+    };
+}
+@foreach (var p in projects.Where(p => p.Slug != current))
+{
+    var url = "/portfolio/" + p.Slug;
+    <article class="card reveal" data-tags="@p.Filters">
+        <a class="card__media media-placeholder" href="@url" data-label="@p.Title" tabindex="-1" aria-hidden="true">
+            @if (!string.IsNullOrEmpty(p.Image))
+            {
+                <img src="@p.Image" alt="" loading="lazy" />
+            }
+        </a>
+        <div class="card__body">
+            <p class="card__meta">@p.Meta</p>
+            <h2 class="card__title"><a href="@url">@p.Title</a></h2>
+            <p>@p.Summary</p>
+            <ul class="tags">
+                @foreach (var tag in p.Tags)
+                {
+                    <li>@tag</li>
+                }
+            </ul>
+            <div class="card__links">
+                <a class="link-arrow" href="@url">View project</a>
+            </div>
+        </div>
+    </article>
+}
