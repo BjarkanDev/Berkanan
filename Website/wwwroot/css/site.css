@@ -538,9 +538,16 @@ a.feature__media:hover { border-color: var(--line); }
 
 .story > p, .story > h3, .story > .story__quote { max-width: 44rem; margin-inline: auto; }
 .story > h3 { font-size: clamp(1.4rem, 1.2rem + .8vw, 1.85rem); margin-top: 2.5rem; }
+.story > .story__steps { max-width: 44rem; margin: 0 auto 1.1em; padding-left: 1.4rem; }
+.story__steps li { padding-left: .4rem; margin-bottom: .8rem; }
+.story__steps li::marker { font-family: var(--font-serif); color: var(--accent-text); }
+.story__steps strong { font-weight: 500; color: var(--text-strong); }
+.story code { font-size: .9em; padding: .05em .35em; border: 1px solid var(--line-soft); }
 .story__lead { font-family: var(--font-serif); font-size: clamp(1.3rem, 1.1rem + .9vw, 1.7rem); line-height: 1.5; color: var(--text-strong); }
 .story__figure { margin: clamp(2.5rem, 6vw, 4rem) auto; max-width: 980px; }
 .story__figure img, .story__figure video { width: 100%; height: auto; border: 1px solid var(--line-soft); background: var(--bg-alt); }
+.story__figure--diagram { max-width: 860px; }
+.story__figure--diagram img { box-sizing: border-box; padding: clamp(1rem, 3vw, 2rem); background: #fff; }
 .story__figure figcaption { margin-top: .9rem; text-align: center; font-size: .85rem; font-style: italic; color: var(--text-muted); }
 .story__quote { margin-block: clamp(2.5rem, 6vw, 4rem); padding: 0; text-align: center; }
 .story__quote p { font-family: var(--font-serif); font-style: italic; font-size: clamp(1.4rem, 1.1rem + 1.4vw, 2.1rem); line-height: 1.45; color: var(--text-strong); margin: 0; }

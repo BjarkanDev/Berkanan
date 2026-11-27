@@ -3,96 +3,107 @@
     Layout = "_ProjectLayout";
     ViewData["Slug"] = "traftec-vr";
     ViewData["Title"] = "Traftec VR";
-    ViewData["Description"] = "Traftec VR — a prototype virtual-reality simulator developed as a bachelor project, with a companion database system in Python.";
-    ViewData["Eyebrow"] = "Bachelor project";
-    ViewData["Tagline"] = "A prototype simulator in virtual reality.";
-    ViewData["StoryTitle"] = "The simulator";
-    // MANGLER: heltebilde øverst på siden (og delingsbilde for LinkedIn), f.eks. en scene fra simulatoren.
-    // Fil: wwwroot/img/projects/traftec-vr/cover.jpg, liggende, ca. 1920x1080, under 400 KB.
-    // ViewData["Cover"] = "/img/projects/traftec-vr/cover.jpg";
-    // ViewData["OgImage"] = "/img/projects/traftec-vr/cover.jpg";
-    ViewData["Cover"] = "";
+    ViewData["Description"] = "Traftec VR — a proof-of-concept VR simulator for Traftec where apprentices practise live-line electrical work on a Meta Quest 3, built in Unity as a bachelor project at UiA.";
+    ViewData["Eyebrow"] = "Bachelor project · 2026";
+    ViewData["Tagline"] = "Practising live-line work in virtual reality, without the risk of a real shock.";
+    ViewData["StoryTitle"] = "Safety training in VR";
+    ViewData["Cover"] = "/img/projects/traftec-vr/cover.jpg";
     ViewData["CoverVideo"] = "";
-    ViewData["OgImage"] = "";
+    ViewData["OgImage"] = "/img/projects/traftec-vr/cover.jpg";
 }
 
 @section Glance {
-    @*
-        MANGLER: motor eller hovedspråk. Bytt f.eks. «Data» med:
-        <div class="glance__item reveal"><dt>Engine</dt><dd>Unity</dd></div>
-    *@
-    <div class="glance__item reveal"><dt>Type</dt><dd>VR simulator</dd></div>
-    <div class="glance__item reveal"><dt>Context</dt><dd>Bachelor</dd></div>
-    <div class="glance__item reveal"><dt>Status</dt><dd>Prototype</dd></div>
-    <div class="glance__item reveal"><dt>Data</dt><dd>Python</dd></div>
+    <div class="glance__item reveal"><dt>Client</dt><dd>Traftec</dd></div>
+    <div class="glance__item reveal"><dt>Headset</dt><dd>Meta Quest 3</dd></div>
+    <div class="glance__item reveal"><dt>Engine</dt><dd>Unity 6</dd></div>
+    <div class="glance__item reveal"><dt>Quiz score</dt><dd>84&nbsp;&rarr;&nbsp;92&nbsp;%</dd></div>
 }
 
-<p class="story__lead reveal">Traftec VR is a prototype virtual-reality simulator, developed as a bachelor project.</p>
+<p class="story__lead reveal">Traftec VR is a proof-of-concept simulator built for Traftec as our bachelor project in computer engineering at UiA Grimstad. The aim was to show that virtual reality can train apprentices and fitters in internal health and safety routines, and let them work on live equipment without ever being exposed to danger or electric shock.</p>
 
-<p class="reveal">Alongside the simulator itself, the project includes a separate database system written in Python.</p>
+<p class="reveal">The scenario is replacing a street light on a remote road, which means work at height on live equipment. The simulator follows the job from start to finish in three scenes:</p>
 
-@*
-    MANGLER: hva simulatoren trener på, hvem den er for, og hva du gjorde. 2-3 avsnitt, f.eks.:
-    <p class="reveal">The simulator lets … practise … in a safe virtual environment.</p>
-    <p class="role reveal"><strong>My role:</strong> … </p>
-*@
+<ol class="story__steps reveal">
+    <li><strong>Choosing the kit.</strong> The player compares three predefined sets of personal protective equipment and tools against the company&rsquo;s safety routines, and has to pick the right one before moving on.</li>
+    <li><strong>Safe job analysis.</strong> A simplified risk assessment where every hazard at the worksite has to be marked before the analysis can be submitted.</li>
+    <li><strong>Live-line work.</strong> From a lift basket the player puts on insulating gloves, checks the voltage with a multimeter, opens the breaker and swaps the old light fitting for a new one. The scene deliberately allows serious mistakes: touch a live part and it answers with an electric arc, so the hazards can be explored without any real risk.</li>
+</ol>
 
-@*
-    MANGLER: skjermopptak eller skjermbilde fra simulatoren.
-    Film: wwwroot/media/projects/traftec-vr/session.mp4 + wwwroot/img/projects/traftec-vr/session-poster.jpg
-    Bilde: wwwroot/img/projects/traftec-vr/simulator.jpg
-    Bytt <div class="media-placeholder ..."> under med én av disse:
-    <video controls playsinline preload="none" poster="/img/projects/traftec-vr/session-poster.jpg">
-        <source src="/media/projects/traftec-vr/session.mp4" type="video/mp4" />
-    </video>
-    <img src="/img/projects/traftec-vr/simulator.jpg" alt="Inside the Traftec VR simulator" loading="lazy" />
-*@
-<figure class="story__figure reveal">
-    <div class="media-placeholder media-placeholder--wide" data-label="Inside the simulator"></div>
-    <figcaption>Inside the simulator.</figcaption>
+<p class="reveal">A final scene shows a score based on how correctly the work was done.</p>
+
+<figure class="story__figure story__figure--diagram reveal">
+    <img src="/img/projects/traftec-vr/scene-flow.png" alt="State machine: from the main menu or tutorial through scene 1, 2, 3 and 3-1 to the final scene and back" width="941" height="418" loading="lazy" />
+    <figcaption>A state machine carries each session from the main menu through the scenes to the final score.</figcaption>
 </figure>
 
+<figure class="story__figure reveal">
+    <img src="/img/projects/traftec-vr/arc.jpg" alt="Sparks from an electric arc at the fuse box, with the multimeter in view" width="1821" height="827" loading="lazy" />
+    <figcaption>Touch a live part and the simulator answers with an electric arc.</figcaption>
+</figure>
+
+<h3 class="reveal">The data behind the score</h3>
+
+<p class="reveal">The simulator is event-driven. Every action in the headset is published as an MQTT event with a header, a payload and telemetry, through a Mosquitto broker on a server. A small Python service stores sessions and events in PostgreSQL and keeps a running score, which the headset asks for when the session ends. The results can be exported to CSV, so Traftec can measure learning outcomes and decide whether the concept is worth taking further.</p>
+
+<figure class="story__figure story__figure--diagram reveal">
+    <img src="/img/projects/traftec-vr/data-model.png" alt="Data model: a Sessions table with one-to-many Events" width="839" height="390" loading="lazy" />
+    <figcaption>One row per session, one per event.</figcaption>
+</figure>
+
+<h3 class="reveal">Testing with apprentices</h3>
+
+<p class="reveal">In May 2026 we tested the prototype with Traftec apprentices, with a short quiz and questionnaire before and after the session. The average quiz score rose from 84&nbsp;% to 92&nbsp;%, and agreement that training needs modern tools such as VR rose from 2.8 to 4.0 on a five-point scale. The group was small, so the numbers show a direction rather than proof.</p>
+
+<p class="reveal">The test also showed where the prototype falls short. It does not yet hold the frame rate VR needs to be comfortable, and one participant had to stop because of motion sickness. The light fitting can be swapped, but that step&rsquo;s checklist and scoring were not finished. Those come first in further work, together with a larger test group.</p>
+
+<h3 class="reveal">My part</h3>
+
+<p class="reveal">We built the simulator as a team of two. I made most of the live-line scene: the lift basket, a fuse box with a working breaker switch, a multimeter whose cables and probes snap into the hot plugs and read the voltage, and the replacement of the light fixture and its cover.</p>
+
+<p class="reveal">I also set up the Meta Quest rig with hand tracking, the tutorial, main and final scenes, session handling and score retrieval, wrote the MQTT and PostgreSQL backend, and looked after the repository, merging each branch into <code>dev</code> and <code>main</code>.</p>
+
+<p class="role reveal"><strong>My role:</strong> the live-line scene, XR rig and hand tracking, sessions and scoring, and the data backend.</p>
+
 @section Gallery {
-    @*
-        MANGLER: tre bilder til galleriet, ca. 1600 px brede, under 300 KB, i wwwroot/img/projects/traftec-vr/:
-          scene.jpg     Simulator scene
-          headset.jpg   Testing with a headset
-          database.jpg  The database system
-        Bytt hver plassholder-<li> under med:
-        <li class="gallery__item">
-            <a class="gallery__link" href="/img/projects/traftec-vr/scene.jpg" data-gallery-item>
-                <img src="/img/projects/traftec-vr/scene.jpg" alt="A scene from the simulator" loading="lazy" />
-            </a>
-            <p class="gallery__caption">Simulator scene</p>
-        </li>
-    *@
     <li class="gallery__item">
-        <div class="gallery__link media-placeholder" data-label="Scene"></div>
-        <p class="gallery__caption">Simulator scene</p>
+        <a class="gallery__link" href="/img/projects/traftec-vr/multimeter.jpg" data-gallery-item>
+            <img src="/img/projects/traftec-vr/multimeter.jpg" alt="Measuring the voltage with the multimeter&rsquo;s probes in the hot plugs" loading="lazy" />
+        </a>
+        <p class="gallery__caption">Measuring with the multimeter</p>
     </li>
     <li class="gallery__item">
-        <div class="gallery__link media-placeholder" data-label="In use"></div>
-        <p class="gallery__caption">Testing with a headset</p>
+        <a class="gallery__link" href="/img/projects/traftec-vr/arc.jpg" data-gallery-item>
+            <img src="/img/projects/traftec-vr/arc.jpg" alt="Sparks from an electric arc at the fuse box" loading="lazy" />
+        </a>
+        <p class="gallery__caption">An electric arc at the fuse box</p>
     </li>
     <li class="gallery__item">
-        <div class="gallery__link media-placeholder" data-label="Database"></div>
-        <p class="gallery__caption">The database system</p>
+        <a class="gallery__link" href="/img/projects/traftec-vr/armature.jpg" data-gallery-item>
+            <img src="/img/projects/traftec-vr/armature.jpg" alt="Removing the old light fitting from the lift basket at dusk" loading="lazy" />
+        </a>
+        <p class="gallery__caption">Swapping the light fitting</p>
+    </li>
+    <li class="gallery__item">
+        <a class="gallery__link" href="/img/projects/traftec-vr/cover.jpg" data-gallery-item>
+            <img src="/img/projects/traftec-vr/cover.jpg" alt="The new light fitting switched on above the treetops" loading="lazy" />
+        </a>
+        <p class="gallery__caption">The light is back on</p>
     </li>
 }
 
 @section Spec {
-    @*
-        MANGLER: motor/språk og din rolle, f.eks.:
-        <div><dt>Engine</dt><dd>Unity, C#</dd></div>
-        <div><dt>My role</dt><dd>…</dd></div>
-    *@
-    <div><dt>Context</dt><dd>Bachelor project</dd></div>
-    <div><dt>Type</dt><dd>Virtual-reality simulator, prototype</dd></div>
-    <div><dt>Database</dt><dd>Python</dd></div>
-    <div><dt>Topics</dt><dd>VR, simulation, game development</dd></div>
+    <div><dt>Client</dt><dd>Traftec</dd></div>
+    <div><dt>Context</dt><dd>Bachelor project in computer engineering, UiA Grimstad</dd></div>
+    <div><dt>Period</dt><dd>Spring 2026</dd></div>
+    <div><dt>Team</dt><dd>Two students</dd></div>
+    <div><dt>Headset</dt><dd>Meta Quest 3</dd></div>
+    <div><dt>Engine</dt><dd>Unity 6, Universal Render Pipeline</dd></div>
+    <div><dt>XR</dt><dd>XR Interaction Toolkit, XR Hands, Meta XR SDK, OpenXR</dd></div>
+    <div><dt>Languages</dt><dd>C#, Python, SQL</dd></div>
+    <div><dt>Backend</dt><dd>MQTT, PostgreSQL, Docker</dd></div>
 }
 
 @section Links {
-    <a class="link-arrow" href="https://github.com/SolUrsi/Bachelor-Project" rel="noopener">Simulator</a>
+    <a class="link-arrow" href="https://github.com/rasitbs/Bachelor-Project" rel="noopener">Simulator</a>
     <a class="link-arrow" href="https://github.com/SolUrsi/Bachelor-Project-Database-System" rel="noopener">Database</a>
 }
