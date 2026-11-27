@@ -71,18 +71,23 @@
                 <h2>Pictures &amp; film</h2>
             </header>
         </div>
-        <div class="gallery reveal" data-gallery>
-            <ul class="gallery__track" data-gallery-track>
-                @RenderSection("Gallery")
-            </ul>
-            <div class="container gallery__controls" data-gallery-controls hidden>
-                <button type="button" class="icon-btn gallery__btn" data-gallery-prev aria-label="Previous images">
-                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg>
-                </button>
-                <p class="gallery__count" data-gallery-count aria-live="polite"></p>
-                <button type="button" class="icon-btn gallery__btn" data-gallery-next aria-label="Next images">
-                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg>
-                </button>
+        <div class="container">
+            <div class="gallery reveal" data-gallery>
+                <ul class="gallery__track" data-gallery-track>
+                    @RenderSection("Gallery")
+                </ul>
+                <div class="gallery__controls" data-gallery-controls hidden>
+                    <button type="button" class="gallery__btn" data-gallery-prev aria-label="Previous">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12H3M9 6l-6 6 6 6" /></svg>
+                    </button>
+                    <div class="gallery__status">
+                        <p class="gallery__count" data-gallery-count aria-live="polite"></p>
+                        <p class="gallery__current" data-gallery-caption></p>
+                    </div>
+                    <button type="button" class="gallery__btn" data-gallery-next aria-label="Next">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18M15 6l6 6-6 6" /></svg>
+                    </button>
+                </div>
             </div>
         </div>
     </section>

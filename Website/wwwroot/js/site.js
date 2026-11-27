@@ -149,25 +149,32 @@
         var prev = gallery.querySelector("[data-gallery-prev]");
         var next = gallery.querySelector("[data-gallery-next]");
         var count = gallery.querySelector("[data-gallery-count]");
+        var currentCaption = gallery.querySelector("[data-gallery-caption]");
         if (!track) return;
         var items = Array.prototype.slice.call(track.children);
         if (!items.length) return;
 
-        function step() {
-            var first = items[0].getBoundingClientRect().width;
-            var gap = parseFloat(getComputedStyle(track).columnGap) || 0;
-            return first + gap;
+        function pad(n) { return n < 10 ? "0" + n : String(n); }
+
+        function step() { return track.clientWidth || 1; }
+
+        function currentIndex() {
+            return Math.max(0, Math.min(items.length - 1, Math.round(track.scrollLeft / step())));
+        }
+
+        function goTo(i) {
+            var target = (i + items.length) % items.length;
+            track.scrollTo({ left: target * step(), behavior: reduceMotion ? "auto" : "smooth" });
         }
 
         function update() {
-            var max = track.scrollWidth - track.clientWidth;
-            var overflow = max > 4;
-            if (controls) controls.hidden = !overflow;
-            if (!overflow) return;
-            var index = Math.min(items.length - 1, Math.round(track.scrollLeft / step()));
-            if (count) count.textContent = (index + 1) + " / " + items.length;
-            if (prev) prev.disabled = track.scrollLeft <= 4;
-            if (next) next.disabled = track.scrollLeft >= max - 4;
+            if (controls) controls.hidden = items.length < 2;
+            var index = currentIndex();
+            if (count) count.textContent = pad(index + 1) + " / " + pad(items.length);
+            if (currentCaption) {
+                var c = items[index].querySelector(".gallery__caption");
+                currentCaption.textContent = c ? c.textContent.trim() : "";
+            }
         }
 
         var ticking = false;
@@ -177,8 +184,8 @@
             window.requestAnimationFrame(function () { ticking = false; update(); });
         }, { passive: true });
         window.addEventListener("resize", update);
-        if (prev) prev.addEventListener("click", function () { track.scrollBy({ left: -step(), behavior: reduceMotion ? "auto" : "smooth" }); });
-        if (next) next.addEventListener("click", function () { track.scrollBy({ left: step(), behavior: reduceMotion ? "auto" : "smooth" }); });
+        if (prev) prev.addEventListener("click", function () { goTo(currentIndex() - 1); });
+        if (next) next.addEventListener("click", function () { goTo(currentIndex() + 1); });
         update();
 
         var links = Array.prototype.slice.call(track.querySelectorAll("a[data-gallery-item]"));
@@ -213,8 +220,8 @@
         stage.className = "lightbox__stage";
         var media = document.createElement("div");
         media.className = "lightbox__media";
-        var back = makeButton("lightbox__btn lightbox__nav lightbox__nav--prev", "Previous", "M15 5l-7 7 7 7");
-        var forward = makeButton("lightbox__btn lightbox__nav lightbox__nav--next", "Next", "M9 5l7 7-7 7");
+        var back = makeButton("lightbox__btn lightbox__nav lightbox__nav--prev", "Previous", "M21 12H3M9 6l-6 6 6 6");
+        var forward = makeButton("lightbox__btn lightbox__nav lightbox__nav--next", "Next", "M3 12h18M15 6l6 6-6 6");
         stage.appendChild(back);
         stage.appendChild(media);
         stage.appendChild(forward);
@@ -258,7 +265,7 @@
                     media.appendChild(img);
                 }
             }
-            counter.textContent = (current + 1) + " / " + entries.length;
+            counter.textContent = pad(current + 1) + " / " + pad(entries.length);
             text.textContent = e.caption;
             back.hidden = forward.hidden = entries.length < 2;
         }
@@ -285,8 +292,9 @@
             body.classList.remove("lightbox-open");
             var target = links[current];
             if (target) {
+                var li = target.closest(".gallery__item");
+                goTo(items.indexOf(li));
                 target.focus({ preventScroll: true });
-                target.closest(".gallery__item").scrollIntoView({ block: "nearest", inline: "nearest" });
             }
         });
         var swiped = false;
