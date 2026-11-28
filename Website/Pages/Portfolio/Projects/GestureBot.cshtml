@@ -49,6 +49,8 @@
 
 <p class="reveal">This was my part. I set up the robot&rsquo;s Pi Camera as a ROS 2 topic, so the operator can follow the robot from its own point of view, and built the node that receives it on the laptop. It decodes the compressed frames and runs MediaPipe&rsquo;s object detector, limited to bottles.</p>
 
+<p class="reveal">Getting the images off the robot in the first place took a lot of work on the Raspberry Pi itself: bringing up the camera driver and the ROS 2 camera node with the right sensor mode and resolution, and tuning the ROS 2 network settings until the robot and the laptop could find each other and keep the stream and the teleoperation commands flowing.</p>
+
 <p class="reveal">Raw detections flicker, so the bounding box is smoothed with a moving average, small jumps are ignored, and separate on and off thresholds stop the box from blinking at the edge of confidence. From the box&rsquo;s position and the camera&rsquo;s field of view the node works out which direction the bottle is in, then looks up the robot&rsquo;s 360&deg; LiDAR scan in a narrow window around that angle to estimate how far away it is. I prototyped the detector on a webcam first, so the tuning could happen without the robot.</p>
 
 <figure class="story__figure reveal">
@@ -93,7 +95,7 @@
 
 <p class="reveal">Besides the robot camera and the object detection with LiDAR distance, which I shared with one teammate, I built the Docker setup that gave everyone the same ROS 2 Humble environment, wrote the setup guide in the repository and wrote the report.</p>
 
-<p class="role reveal"><strong>My role:</strong> robot camera stream, object detection and LiDAR distance, the Docker environment, and the report.</p>
+<p class="role reveal"><strong>My role:</strong> the camera stream from the robot&rsquo;s Raspberry Pi, object detection and LiDAR distance, the Docker environment, and the report.</p>
 
 @section Gallery {
     <li class="gallery__item">
