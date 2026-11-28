@@ -1,0 +1,144 @@
+@page "/portfolio/gesturebot"
+@{
+    Layout = "_ProjectLayout";
+    ViewData["Slug"] = "gesturebot";
+    ViewData["Title"] = "GestureBot";
+    ViewData["Description"] = "GestureBot — driving a TurtleBot3 and its robot arm with hand gestures, using MediaPipe, OpenCV and ROS 2. A machine vision course project at UiA.";
+    ViewData["Eyebrow"] = "Machine Vision course · 2025";
+    ViewData["Tagline"] = "Driving a robot and its arm with nothing but your hands.";
+    ViewData["StoryTitle"] = "Hands as a controller";
+    ViewData["Cover"] = "/img/projects/gesturebot/cover.jpg";
+    ViewData["CoverVideo"] = "";
+    ViewData["OgImage"] = "/img/projects/gesturebot/cover.jpg";
+}
+
+@section Glance {
+    <div class="glance__item reveal"><dt>Robot</dt><dd>TurtleBot3</dd></div>
+    <div class="glance__item reveal"><dt>Vision</dt><dd>MediaPipe</dd></div>
+    <div class="glance__item reveal"><dt>Middleware</dt><dd>ROS 2</dd></div>
+    <div class="glance__item reveal"><dt>Gestures</dt><dd>5</dd></div>
+}
+
+<p class="story__lead reveal">GestureBot was our project in the Machine Vision course at UiA in the autumn of 2025, built by a group of five, four of them exchange students. The goal: steer a TurtleBot3 with a robot arm using only hand gestures in front of a laptop webcam, drive it up to a plastic bottle and pick it up.</p>
+
+<p class="reveal">The work is split between two computers. The robot&rsquo;s Raspberry Pi 4 streams its camera and LiDAR and carries out movement commands, nothing more. The laptop does the heavy lifting: it reads the operator&rsquo;s hands, runs object detection on the robot&rsquo;s video and sends commands back. ROS 2 connects the two over the network, so the robot runs without cables.</p>
+
+<figure class="story__figure story__figure--diagram reveal">
+    <a class="story__zoom" href="/img/projects/gesturebot/system-design.png" data-zoom>
+        <img src="/img/projects/gesturebot/system-design.png" alt="System design: the user in front of the operating computer running MediaPipe, connected over the network to the robot's single-board computer with camera, LiDAR, robot arm and drive motors" width="842" height="595" loading="lazy" />
+    </a>
+    <figcaption>The operator&rsquo;s computer does the vision; the robot only senses and moves.</figcaption>
+</figure>
+
+<h3 class="reveal">Gestures that are easy on the hands</h3>
+
+<p class="reveal">Controlling a robot with your hands for any length of time is tiring, so we picked handshapes from American Sign Language that ergonomics research rates as comfortable, and that look clearly different from each other to a camera.</p>
+
+<p class="reveal">MediaPipe finds 21 landmarks on each hand. For the right hand, the code checks which fingers are stretched out and turns that into a five-digit pattern, one digit per finger. Five patterns drive the robot: index finger for forward, index and middle for backward, four fingers for left, thumb for right and a fist to stop. A vote over the last three frames keeps a single misread frame from jerking the robot around.</p>
+
+<p class="reveal">The left hand controls the arm. The position of the palm in the camera image becomes a target for the arm, and how far the fingers are curled sets how wide the gripper opens.</p>
+
+<figure class="story__figure reveal">
+    <video controls playsinline preload="none" poster="/img/projects/gesturebot/gestures-poster.jpg">
+        <source src="/media/projects/gesturebot/gestures.mp4" type="video/mp4" />
+    </video>
+    <figcaption>Changing gestures on the left, the robot&rsquo;s camera turning in response on the right.</figcaption>
+</figure>
+
+<h3 class="reveal">Seeing through the robot&rsquo;s eyes</h3>
+
+<p class="reveal">This was my part. I set up the robot&rsquo;s Pi Camera as a ROS 2 topic, so the operator can follow the robot from its own point of view, and built the node that receives it on the laptop. It decodes the compressed frames and runs MediaPipe&rsquo;s object detector, limited to bottles.</p>
+
+<p class="reveal">Raw detections flicker, so the bounding box is smoothed with a moving average, small jumps are ignored, and separate on and off thresholds stop the box from blinking at the edge of confidence. From the box&rsquo;s position and the camera&rsquo;s field of view the node works out which direction the bottle is in, then looks up the robot&rsquo;s 360&deg; LiDAR scan in a narrow window around that angle to estimate how far away it is. I prototyped the detector on a webcam first, so the tuning could happen without the robot.</p>
+
+<figure class="story__figure reveal">
+    <img src="/img/projects/gesturebot/interface.jpg" alt="Laptop screen with the robot's camera feed on the left and the webcam view with MediaPipe hand landmarks on the right, showing the forward gesture" width="1080" height="780" loading="lazy" />
+    <figcaption>The operator&rsquo;s view: the robot&rsquo;s camera on the left, the tracked hand showing &ldquo;forward&rdquo; on the right.</figcaption>
+</figure>
+
+<h3 class="reveal">An arm that follows your hand</h3>
+
+<p class="reveal">The arm is planned with MoveIt 2. A Cartesian path planner made it react much faster than a sampling-based planner, at the cost of collision checks, which the operator has to take care of instead. The arm and the gripper run in parallel, so you can close your hand while moving it, and the arm only ever receives the latest hand position, never a queue of old ones.</p>
+
+<figure class="story__figure story__figure--portrait reveal">
+    <video controls playsinline preload="none" poster="/img/projects/gesturebot/arm-poster.jpg">
+        <source src="/media/projects/gesturebot/arm.mp4" type="video/mp4" />
+    </video>
+    <figcaption>The arm following the operator&rsquo;s hand.</figcaption>
+</figure>
+
+<h3 class="reveal">What worked, and what didn&rsquo;t</h3>
+
+<p class="reveal">We met four of our five functional goals and two of the three non-functional ones. Driving by gesture was reliable, and the bottle detection worked well even with an uncalibrated camera. The arm moved where the hand told it to, but slowly and not precisely enough to pick up the bottle on its own, so the final pickup was the one goal we didn&rsquo;t reach.</p>
+
+<p class="reveal">Much of the struggle was outside the code. The university network blocks the traffic ROS 2 uses to find other machines, so we ran everything over a phone hotspot. Webcam access from Docker didn&rsquo;t work on Windows, which left only two of us able to run the whole system. The next step would be to let the robot do the grasp itself: turn the camera direction and LiDAR distance into a position for the arm, and start the pickup with a single gesture.</p>
+
+<div class="story__pair reveal">
+    <figure class="story__figure story__figure--diagram">
+        <a class="story__zoom" href="/img/projects/gesturebot/architecture.png" data-zoom>
+            <img src="/img/projects/gesturebot/architecture.png" alt="System architecture: the gesture detector on the PC publishes to ROS topics that the Raspberry Pi subscribes to, while the Pi publishes camera and LiDAR data to the camera feed receiver with object detection" width="1515" height="672" loading="lazy" />
+        </a>
+        <figcaption>System architecture over ROS 2 topics.</figcaption>
+    </figure>
+    <figure class="story__figure story__figure--diagram">
+        <a class="story__zoom" href="/img/projects/gesturebot/use-case.png" data-zoom>
+            <img src="/img/projects/gesturebot/use-case.png" alt="Use case diagram: the user recognises gestures to move the robot and its arm, and receives the camera feed with object detection and LiDAR distance" width="1081" height="925" loading="lazy" />
+        </a>
+        <figcaption>Use cases for the operator, the model and the robot.</figcaption>
+    </figure>
+</div>
+<p class="story__hint reveal">Click any diagram to open it at full size.</p>
+
+<h3 class="reveal">My part</h3>
+
+<p class="reveal">Besides the robot camera and the object detection with LiDAR distance, which I shared with one teammate, I built the Docker setup that gave everyone the same ROS 2 Humble environment, wrote the setup guide in the repository and wrote the report.</p>
+
+<p class="role reveal"><strong>My role:</strong> robot camera stream, object detection and LiDAR distance, the Docker environment, and the report.</p>
+
+@section Gallery {
+    <li class="gallery__item">
+        <a class="gallery__link" href="/img/projects/gesturebot/cover.jpg" data-gallery-item>
+            <img src="/img/projects/gesturebot/cover.jpg" alt="TurtleBot3 with its robot arm stretched out on a lab desk" loading="lazy" />
+        </a>
+        <p class="gallery__caption">Arm reaching out</p>
+    </li>
+    <li class="gallery__item">
+        <a class="gallery__link" href="/img/projects/gesturebot/interface.jpg" data-gallery-item>
+            <img src="/img/projects/gesturebot/interface.jpg" alt="Robot camera feed and MediaPipe hand landmarks side by side on a laptop" loading="lazy" />
+        </a>
+        <p class="gallery__caption">The operator&rsquo;s view</p>
+    </li>
+    <li class="gallery__item">
+        <a class="gallery__link gallery__link--video" href="/media/projects/gesturebot/gestures.mp4" data-gallery-item data-type="video">
+            <img src="/img/projects/gesturebot/gestures-poster.jpg" alt="Hand gestures tracked by MediaPipe next to the robot's camera feed" loading="lazy" />
+        </a>
+        <p class="gallery__caption">Gestures in action</p>
+    </li>
+    <li class="gallery__item">
+        <a class="gallery__link gallery__link--video" href="/media/projects/gesturebot/arm.mp4" data-gallery-item data-type="video">
+            <img src="/img/projects/gesturebot/arm-poster.jpg" alt="The robot arm following the operator's hand" loading="lazy" />
+        </a>
+        <p class="gallery__caption">Following the hand</p>
+    </li>
+    <li class="gallery__item">
+        <a class="gallery__link" href="/img/projects/gesturebot/arm-raised.jpg" data-gallery-item>
+            <img src="/img/projects/gesturebot/arm-raised.jpg" alt="TurtleBot3 with its arm raised and gripper facing forward" loading="lazy" />
+        </a>
+        <p class="gallery__caption">Arm raised</p>
+    </li>
+}
+
+@section Spec {
+    <div><dt>Context</dt><dd>Machine Vision course project, UiA Grimstad</dd></div>
+    <div><dt>Period</dt><dd>Autumn 2025</dd></div>
+    <div><dt>Team</dt><dd>Five students</dd></div>
+    <div><dt>Robot</dt><dd>TurtleBot3 Waffle Pi, Raspberry Pi 4, 360&deg; LiDAR, Pi Camera, OpenMANIPULATOR-X arm</dd></div>
+    <div><dt>Vision</dt><dd>MediaPipe Hands, MediaPipe Object Detector, OpenCV</dd></div>
+    <div><dt>Robotics</dt><dd>ROS 2 Humble, MoveIt 2, Gazebo</dd></div>
+    <div><dt>Languages</dt><dd>Python, C++</dd></div>
+    <div><dt>Tooling</dt><dd>Docker, Docker Compose</dd></div>
+}
+
+@section Links {
+    <a class="link-arrow" href="https://github.com/SolUrsi/MV_Final_Project" rel="noopener">Repository</a>
+}

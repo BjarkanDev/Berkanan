@@ -50,6 +50,7 @@ The first visit follows the system setting. After that, the toggle in the header
   - One slide at a time, with thin arrows and a `03 / 07` counter.
   - Navigation by keyboard, swipe and wrap-around.
   - Full-screen lightbox built on `<dialog>`.
+  - Diagrams in the story (`<a data-zoom>`) open in the same full-screen viewer, so large UML diagrams can be read at full resolution.
   - Without JavaScript, the gallery falls back to a scrollable strip with direct links.
 - **CV download** that follows the theme: a light PDF in light mode and a dark PDF in dark mode. Both download as `Bjorn-Sodal-CV.pdf`.
 - **One registry for project cards** (`_ProjectCards.cshtml`). It feeds both `/portfolio` and the "More projects" section.
@@ -84,6 +85,7 @@ Berkanan/
     │   │   └── Projects/
     │   │       ├── HugrOptimus.cshtml     /portfolio/hugr-optimus
     │   │       ├── TraftecVr.cshtml       /portfolio/traftec-vr
+    │   │       ├── GestureBot.cshtml      /portfolio/gesturebot
     │   │       ├── Berkanan.cshtml        /portfolio/berkanan
     │   │       └── _Template.cshtml       Template for new projects (not routable)
     │   ├── About/
