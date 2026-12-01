@@ -29,6 +29,7 @@
   --btn-solid-bg: var(--navy);
   --btn-solid-text: var(--ivory);
   --header-bg: rgba(247, 243, 236, 0.92);
+  --chart-lines: url("../img/chart-lines.svg");
 
   --font-serif: "Cormorant Garamond", "Cardo", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
   --font-sans: "Jost", "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
@@ -57,6 +58,7 @@
   --btn-solid-bg: #D4B26A;
   --btn-solid-text: #141B2D;
   --header-bg: rgba(20, 27, 45, 0.9);
+  --chart-lines: url("../img/chart-lines-dark.svg");
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -265,12 +267,14 @@ body.has-hero.hero-video-on .site-header:not(.is-scrolled) .brand__mark { stroke
   text-align: center;
   overflow: hidden;
   background:
+    var(--chart-lines) center / cover no-repeat,
     radial-gradient(ellipse 80% 60% at 50% 0%, var(--mist), transparent 70%),
     radial-gradient(ellipse 45% 35% at 85% 72%, var(--sand), transparent 72%),
     var(--bg);
 }
 :root[data-theme="dark"] .hero {
   background:
+    var(--chart-lines) center / cover no-repeat,
     radial-gradient(ellipse 80% 60% at 50% 0%, #26324D, transparent 70%),
     radial-gradient(ellipse 45% 35% at 85% 72%, #1E2A45, transparent 72%),
     var(--bg);
@@ -350,7 +354,7 @@ body.has-hero.hero-video-on .site-header:not(.is-scrolled) .brand__mark { stroke
 .media-placeholder {
   position: relative; aspect-ratio: 4 / 3; overflow: hidden;
   background:
-    repeating-linear-gradient(135deg, transparent 0 22px, var(--line-soft) 22px 23px),
+    var(--chart-lines) center / cover no-repeat,
     linear-gradient(160deg, var(--placeholder-a), var(--placeholder-b));
   border: 1px solid var(--line-soft);
 }
@@ -487,12 +491,14 @@ a.feature__media:hover { border-color: var(--line); }
   display: grid; align-items: end;
   padding-block: calc(var(--header-h) + 4rem) clamp(3rem, 6vw, 4.5rem);
   background:
+    var(--chart-lines) center / cover no-repeat,
     radial-gradient(ellipse 80% 60% at 50% 0%, var(--mist), transparent 70%),
     radial-gradient(ellipse 45% 35% at 85% 72%, var(--sand), transparent 72%),
     var(--bg);
 }
 :root[data-theme="dark"] .project-hero {
   background:
+    var(--chart-lines) center / cover no-repeat,
     radial-gradient(ellipse 80% 60% at 50% 0%, #26324D, transparent 70%),
     radial-gradient(ellipse 45% 35% at 85% 72%, #1E2A45, transparent 72%),
     var(--bg);
